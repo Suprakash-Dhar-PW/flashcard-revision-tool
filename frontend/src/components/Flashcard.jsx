@@ -26,7 +26,6 @@ export default function Flashcard({ card, onUpdate, onDelete, index }) {
     setIsEditing(false);
   };
 
-  // Add subtle imperfection via rotation based on index
   const rotation = index % 2 === 0 ? 'hover:rotate-0' : 'hover:-rotate-0';
 
   return (
@@ -37,7 +36,7 @@ export default function Flashcard({ card, onUpdate, onDelete, index }) {
         transition={{ type: "spring", stiffness: 220, damping: 25 }}
         onClick={handleFlip}
       >
-        {/* Front side */}
+
         <div className="absolute w-full h-full backface-hidden bg-white dark:bg-zinc-900 rounded-[0.5rem] shadow-sm group-hover:shadow-md border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between overflow-y-auto transition-shadow duration-300">
           {isEditing ? (
             <div className="w-full h-full flex flex-col gap-3 justify-center">
@@ -70,7 +69,6 @@ export default function Flashcard({ card, onUpdate, onDelete, index }) {
             </>
           )}
 
-          {/* Action buttons embedded in the corner */}
           <div className="absolute top-4 right-4 flex gap-1 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm rounded opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
             {isEditing ? (
               <>
@@ -110,7 +108,6 @@ export default function Flashcard({ card, onUpdate, onDelete, index }) {
           </div>
         </div>
 
-        {/* Back side */}
         <div className="absolute w-full h-full backface-hidden bg-zinc-50 dark:bg-zinc-800/50 rounded-[0.5rem] shadow-sm border border-zinc-200 dark:border-zinc-700 p-6 flex flex-col justify-between overflow-y-auto [transform:rotateY(180deg)]">
            <div className="flex-1 flex flex-col pt-4">
              <div className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mb-3">Answer</div>

@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: 'https://flashcard-revision-tool-2.onrender.com/api',
 });
 
 export const getCards = (deckId) => api.get(`/decks/${deckId}/cards`);

@@ -29,7 +29,7 @@ export const getAllFlashcardsController = asyncHandler(async (req:Request , res:
 
 export const getFlashcardByIdController = asyncHandler(
     async(req: Request, res: Response)=>{
-        const id = req.params.id as string;
+        const id = req.params.cardId as string;
         const card = await getFlashcardById(id);
 
         res.status(200).json(
@@ -40,10 +40,14 @@ export const getFlashcardByIdController = asyncHandler(
 
 export const updateFlashcardController = asyncHandler(
     async(req: Request, res: Response)=>{
-        const id = req.params.id as string;
+        const { id: deckId, cardId } = req.params;
         const { question, answer } = req.body;
 
-        const update = await updateFlashcard(id , question, answer);
+        console.log(`[Backend Update] Deck ID: ${deckId}, Card ID: ${cardId}`);
+
+        const update = await updateFlashcard(cardId as string, question, answer);
+        
+        console.log(`[Backend Update] DB Result:`, update);
 
         res.status(200).json(
             ApiResponce(true, update, "Flashcard updated successfully")
@@ -53,8 +57,13 @@ export const updateFlashcardController = asyncHandler(
 
 export const deleteFlashcrdByIdController = asyncHandler(
     async(req:Request, res:Response)=>{
-        const id = req.params.id as string;
-        const deleted = await deleteFlashcard(id);
+        const { id: deckId, cardId } = req.params;
+        
+        console.log(`[Backend Delete] Deck ID: ${deckId}, Card ID: ${cardId}`);
+
+        const deleted = await deleteFlashcard(cardId as string);
+        
+        console.log(`[Backend Delete] DB Result:`, deleted);
 
         res.status(200).json(
             ApiResponce(true, deleted, "Flashcard deleted successfully")

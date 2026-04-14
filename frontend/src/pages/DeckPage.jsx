@@ -38,7 +38,6 @@ export default function DeckPage() {
     if (initialDeckId) {
       fetchCards(initialDeckId);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSearch = (e) => {
@@ -59,16 +58,20 @@ export default function DeckPage() {
 
   const handleDeleteCard = async (cardId) => {
     try {
+      console.log(`[Frontend Delete] Attempting to delete Card ID: ${cardId} from Deck ID: ${activeDeckId}`);
       setCards(cards.filter(c => c.id !== cardId));
+      
       await deleteCard(activeDeckId, cardId);
+      console.log(`[Frontend Delete] Successfully deleted Card ID: ${cardId}`);
     } catch (err) {
+      console.error("[Frontend Delete] Error deleting card:", err);
       fetchCards(activeDeckId);
     }
   };
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-12 md:py-20 w-full animate-in fade-in duration-500">
-      {/* Header Section - Left Aligned */}
+
       <div className="max-w-2xl mb-12 space-y-5">
         <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
           Your Knowledge Base
@@ -106,7 +109,6 @@ export default function DeckPage() {
         </div>
       )}
 
-      {/* Content Section */}
       {activeDeckId && !loading && !error && (
         <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 animate-in slide-in-from-bottom-2 duration-300">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
